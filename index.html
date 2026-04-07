@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rohit Singh Lalotra - Resume</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 18px;
+            border-bottom: 1px solid black;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Center only image */
+        .image-center {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        button {
+            padding: 6px 12px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+</nav>
+
+<main class="container">
+
+    <!-- Header -->
+    <header>
+        <div class="image-center">
+            <img src="your-photo.jpg" alt="Profile Photo" class="profile-img">
+        </div>
+
+        <h1>Rohit Singh Lalotra</h1>
+        <p>Email: lalotrarohitsingh18@gmail.com</p>
+        <p>Phone: +91 9149898766</p>
+    </header>
+
+    <!-- Career Objective -->
+    <section id="about">
+        <h2>Career Objective</h2>
+        <article>
+            <p>
+                Motivated and dedicated individual seeking an opportunity to apply my skills 
+                and grow professionally in a dynamic organization.
+            </p>
+        </article>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <h2>Education</h2>
+        <article>
+            <p class="bold">Bachelor of Technology in Information Technology</p>
+            <p>Walchand Institute of Technology, Solapur</p>
+            <p>
+                <time datetime="2023">2023</time> - 
+                <time datetime="2027">2027</time>
+            </p>
+        </article>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2>Skills</h2>
+        <aside>
+            <ul>
+                <li>HTML, CSS, JavaScript</li>
+                <li>Python, C</li>
+                <li>Basic Data Structures & Algorithms</li>
+            </ul>
+        </aside>
+    </section>
+
+    <!-- Experience -->
+    <section>
+        <h2>Experience</h2>
+        <article>
+            <p>Fresher</p>
+        </article>
+    </section>
+
+    <!-- Multimedia Section -->
+    <section>
+        <h2>Multimedia</h2>
+
+        <p>1-Second Sound:</p>
+        <button onclick="playBeep()">Play Sound</button>
+
+        <p>Nature Video:</p>
+        <video width="300" controls muted loop>
+            <source src="https://cdn.pixabay.com/video/2019/09/06/26875-358046706_large.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>
+        Declaration: I hereby declare that the information provided above is true.
+    </p>
+</footer>
+
+<!-- JavaScript for 1-second sound -->
+<script>
+function playBeep() {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+
+    oscillator.start();
+
+    setTimeout(() => {
+        oscillator.stop();
+        audioCtx.close();
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
